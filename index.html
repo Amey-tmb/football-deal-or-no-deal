@@ -43,6 +43,9 @@ textarea{font:12.5px/1.65 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
 .ok{color:var(--acc)}
 .tg{padding:6px 14px;font-size:.78rem;margin:0 0 12px}
 .bk{margin-top:10px;padding:8px 12px;border:1px dashed var(--bad);border-radius:10px;color:var(--ink);font-size:.92rem}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.pt{width:100%;height:auto;display:block;border-radius:16px}
+.sb{display:flex;justify-content:space-between;align-items:center;text-align:center;gap:10px}.sb>div{flex:1;font:700 1.1rem var(--disp);text-transform:uppercase;letter-spacing:.05em}.sb .score{font:800 2.8rem/1 var(--disp);letter-spacing:.04em}
+.ev{padding:7px 0;border-bottom:1px solid var(--line)}.ev:last-child{border:0}.ev span{color:var(--mut)}
 .prog{margin:0 0 22px}.prog span{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .prog i{display:block;height:5px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}
 .prog i::after{content:"";display:block;height:100%;width:var(--p);background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:9px}
@@ -51,7 +54,7 @@ textarea{font:12.5px/1.65 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
 @media (max-width:480px){.names{grid-template-columns:1fr}.rg{grid-template-columns:1fr}}
 </style></head><body><main id="app"></main>
 <script>
-const POS=['Defender','Defender','Midfielder','Midfielder','Attacker'];
+const POS=['Goalkeeper','Defender','Defender','Midfielder','Midfielder','Attacker'],POSAB=['GK','DEF','DEF','MID','MID','ATT'],KEY=['G','D','D','M','M','A'],N=POS.length*2;
 const EX=`Italy|Paolo Maldini|95|Spent more than 20 years with one club
 Italy|Fabio Cannavaro|92|Won a major individual award that rarely goes to defenders
 Brazil|Dani Alves|90|Has played professionally in at least four countries
@@ -239,11 +242,95 @@ A|2|France|Alexandre Lacazette|82|Left Lyon for Arsenal and later returned to Ly
 A|3|England|Jamie Vardy|78|Went from non-league football to Premier League champion
 A|3|Trinidad and Tobago|Dwight Yorke|79|Won a treble with a Manchester club and was born in the Caribbean
 A|3|England|Michael Owen|79|Scored a famous solo goal against Argentina at a World Cup as a teenager
-A|3|England|Daniel Sturridge|77|Has played for both Chelsea and Liverpool`.split('\n');
+A|3|England|Daniel Sturridge|77|Has played for both Chelsea and Liverpool
+D|0|Spain|Fernando Hierro|91|Scored lots of goals for a defender and later played in England for Bolton
+D|0|France|Laurent Blanc|91|Scored the first golden goal at a World Cup
+D|0|England|Sol Campbell|90|Won an unbeaten league title after leaving a north London rival on a free transfer
+D|0|Brazil|Lúcio|90|Won a World Cup and a treble with Inter
+D|0|Brazil|Carlos Alberto Torres|90|Captained a World Cup winner and scored in the final
+D|1|Portugal|Ricardo Carvalho|87|Followed his manager from Porto to Chelsea and then Real Madrid
+D|1|Mexico|Rafael Márquez|86|Mexican captain who won the Champions League with Barcelona
+D|1|Belgium|Jan Vertonghen|86|Has played for Ajax, Tottenham and Benfica
+D|1|Belgium|Toby Alderweireld|86|Has played for Ajax, Atlético Madrid and Tottenham
+D|1|Italy|Gianluca Zambrotta|86|Won the World Cup and played for Juventus, Barcelona and Milan
+D|2|England|Fikayo Tomori|82|Came through Chelsea’s academy and later moved to AC Milan
+D|2|England|Eric Dier|80|Grew up in Portugal and came through Sporting’s academy
+D|2|France|Ibrahima Konaté|83|Moved from Leipzig to Liverpool
+D|2|France|Jules Koundé|85|Left Sevilla for Barcelona
+D|2|France|Dayot Upamecano|82|Moved from Leipzig to Bayern Munich
+D|3|England|Gary Neville|79|One-club right-back who became a TV pundit
+D|3|England|Joleon Lescott|78|Won the title with Manchester City after joining from Everton
+D|3|England|Phil Jagielka|77|Long-serving captain who started at Sheffield United
+D|3|England|Micah Richards|76|Teenage right-back at a Manchester club who later played in Italy
+D|3|England|Glen Johnson|77|Won the Premier League with Chelsea and later played for Liverpool and Stoke
+M|0|Brazil|Sócrates|91|Captained Brazil and was a qualified doctor
+M|0|Portugal|Luís Figo|92|Moved directly from Barcelona to Real Madrid in a controversial transfer
+M|0|Netherlands|Clarence Seedorf|90|Won the Champions League with three different clubs
+M|0|Spain|Pedri|90|Teenage star who won a Golden Boy award
+M|0|Uruguay|Federico Valverde|90|Nicknamed after a small bird
+M|1|Argentina|Juan Román Riquelme|88|Argentine playmaker who is a legend at Boca Juniors
+M|1|Italy|Gennaro Gattuso|86|Won a World Cup and the Champions League in a combative midfield role
+M|1|Portugal|Deco|88|Born in Brazil and won the Champions League with Porto and Barcelona
+M|1|Germany|Mesut Özil|88|Played for Real Madrid and Arsenal and won the World Cup
+M|1|Brazil|Fernandinho|86|Played in Ukraine and England
+M|2|Germany|Sami Khedira|83|Won the World Cup and the Champions League with Real Madrid
+M|2|Denmark|Christian Eriksen|84|Collapsed at a European Championship and returned to play
+M|2|Germany|Leon Goretzka|83|Moved from Schalke to Bayern Munich
+M|2|France|Adrien Rabiot|82|Left PSG and played for Juventus and Marseille
+M|2|Germany|Emre Can|80|Played for Liverpool, Juventus and Dortmund
+M|3|England|Mark Noble|74|Spent his entire career at one London club
+M|3|England|Jonjo Shelvey|74|Known for long-range passing at Newcastle
+M|3|England|Tom Huddlestone|74|Known for his passing range at Tottenham and Hull
+M|3|England|Ross Barkley|75|Came through Everton’s academy and later moved to Chelsea
+M|3|England|Dele Alli|77|Won the PFA Young Player of the Year twice
+A|0|Italy|Roberto Baggio|92|Missed a penalty in the 1994 World Cup final
+A|0|Brazil|Romário|92|Won the World Cup and the World Player of the Year award in 1994
+A|0|Netherlands|Marco van Basten|94|Volleyed a famous goal in a European final and retired injured at 28
+A|0|Argentina|Alfredo Di Stéfano|95|Won five straight European Cups
+A|1|Netherlands|Ruud van Nistelrooy|88|Scored in ten consecutive Premier League games
+A|1|Cameroon|Samuel Eto’o|89|Won the treble with two different clubs in consecutive years
+A|1|Ukraine|Andriy Shevchenko|89|Won the Ballon d’Or while at an Italian club
+A|1|Argentina|Sergio Agüero|88|Scored a title-winning goal in the last seconds of a season
+A|2|Chile|Alexis Sánchez|84|Played for Barcelona, Arsenal, Manchester United and Inter
+A|2|France|Antoine Griezmann|85|Left Atlético Madrid for Barcelona and then returned
+A|2|Argentina|Gonzalo Higuaín|84|Scored a record 36 Serie A goals in one season
+A|2|Argentina|Paulo Dybala|84|Played for Palermo, Juventus and Roma
+A|3|Togo|Emmanuel Adebayor|77|Played for Arsenal, Manchester City, Real Madrid and Tottenham
+A|3|England|Darren Bent|76|Scored over 100 Premier League goals for several clubs
+A|3|England|Troy Deeney|73|Watford captain famous for a last-second playoff goal
+A|3|England|Rickie Lambert|75|Went from the lower leagues to Liverpool and England
+G|0|Soviet Union|Lev Yashin|95|Won a major individual award that has almost never gone to a goalkeeper
+G|0|Italy|Gianluigi Buffon|93|Has played for Parma, Juventus and PSG
+G|0|Spain|Iker Casillas|93|Captain of a team that won three major tournaments in a row
+G|0|Germany|Manuel Neuer|93|Sweeper-keeper who won a World Cup
+G|0|Denmark|Peter Schmeichel|91|Won a European Championship with a country that replaced another team late
+G|0|Germany|Oliver Kahn|91|Won the best player award at a World Cup despite losing the final
+G|0|England|Gordon Banks|91|Made a famous save against Brazil in 1970
+G|1|Belgium|Thibaut Courtois|90|Has played for Chelsea, Atlético Madrid and Real Madrid
+G|1|Czech Republic|Petr Čech|89|Wore a protective headguard after a skull fracture
+G|1|Netherlands|Edwin van der Sar|89|Has won the Champions League with two different clubs
+G|1|Brazil|Alisson|89|Scored a late headed goal for his club
+G|1|Brazil|Ederson|88|Known for very long, accurate passing
+G|1|Slovenia|Jan Oblak|89|Long-serving goalkeeper at a Madrid club who played for Benfica earlier
+G|1|Spain|Víctor Valdés|86|Came through La Masia and later played in England
+G|2|Spain|David de Gea|85|Moved from Atlético Madrid to Manchester United in 2011
+G|2|France|Hugo Lloris|84|Captained his country to a World Cup win and played for Tottenham
+G|2|Argentina|Emiliano Martínez|84|Won the Golden Glove at a World Cup
+G|2|Denmark|Kasper Schmeichel|82|Won the league with a club that was 5000-1
+G|2|Italy|Gianluigi Donnarumma|85|Left a famous club on a free transfer after breaking through as a teenager
+G|2|Costa Rica|Keylor Navas|84|Won three Champions Leagues with a Spanish club
+G|2|England|Joe Hart|80|Won the Golden Glove with Manchester City more than once
+G|3|England|Ben Foster|76|Has played for Manchester United, West Brom and Watford
+G|3|England|Robert Green|74|Conceded a famous mistake at a World Cup
+G|3|England|Paul Robinson|75|Scored a goal from inside his own half
+G|3|United States|Tim Howard|78|Made a record number of saves in a World Cup game
+G|3|England|Jordan Pickford|78|Saved a penalty in a World Cup shootout
+G|3|Poland|Łukasz Fabiański|77|Has played for Arsenal, Swansea and West Ham
+G|3|England|Nick Pope|76|Played for Burnley and Newcastle and was capped by England`.split('\n');
 let SEEN=new Set();
-function pools(){const P={D:[[],[],[],[]],M:[[],[],[],[]],A:[[],[],[],[]]};EX.forEach((l,i)=>{const r=i>>3,t=(i&7)>>1;P[r<4?'D':r<8?'M':'A'][t].push(l)});EXTRA.forEach(l=>{const [k,t,...x]=l.split('|');P[k][+t].push(x.join('|'))});return P}
-function deal(){const P=pools();Object.values(P).forEach(x=>x.forEach(a=>{shuffle(a);a.sort((u,v)=>SEEN.has(v)-SEEN.has(u))}));S.raw=[...Array(10)].map((_,r)=>{const k=r<4?'D':r<8?'M':'A',o=[];for(let t=0;t<4;t++)o.push(P[k][t].pop(),P[k][t].pop());return o.join('\n')});SEEN=new Set(S.raw.join('\n').split('\n'))}
-let S={names:['Player 1','Player 2'],raw:Array(10).fill('')},g=null;
+function pools(){const P={G:[[],[],[],[]],D:[[],[],[],[]],M:[[],[],[],[]],A:[[],[],[],[]]};EX.forEach((l,i)=>{const r=i>>3,t=(i&7)>>1;P[r<4?'D':r<8?'M':'A'][t].push(l)});EXTRA.forEach(l=>{const [k,t,...x]=l.split('|');P[k][+t].push(x.join('|'))});return P}
+function deal(){const P=pools();Object.values(P).forEach(x=>x.forEach(a=>{shuffle(a);a.sort((u,v)=>SEEN.has(v)-SEEN.has(u))}));S.raw=[...Array(N)].map((_,r)=>{const k=KEY[r>>1],o=[];for(let t=0;t<4;t++)o.push(P[k][t].pop(),P[k][t].pop());return o.join('\n')});SEEN=new Set(S.raw.join('\n').split('\n'))}
+let S={names:['Player 1','Player 2'],raw:Array(N).fill('')},g=null;
 const A=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const TIER=['Really good','Good','Decent','Average'];const who=r=>r%2,pos=r=>POS[r>>1];
@@ -251,31 +338,31 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 function bc(n){return '<svg viewBox="0 0 100 78" aria-hidden="true"><defs><linearGradient id="bcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd966"/><stop offset="1" stop-color="#d99a00"/></linearGradient></defs><path class="bc-h" d="M34 18V9a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v9"/><rect class="bc-b" x="3" y="16" width="94" height="58" rx="9"/><path class="bc-l" d="M3 38h94"/><rect class="bc-k" x="12" y="33" width="9" height="10" rx="2"/><rect class="bc-k" x="79" y="33" width="9" height="10" rx="2"/><rect class="bc-p" x="32" y="28" width="36" height="28" rx="5"/><text class="bc-t" x="50" y="49" text-anchor="middle">'+n+'</text></svg>'}
 function setup(ex){
  const n0=document.getElementById('n0');if(n0)S.names=[n0.value,document.getElementById('n1').value];if(ex)deal();
- let h='<div class="eyebrow">Banker setup</div><h1>⚽ Football Deal or No Deal</h1><p class="lead"><b>Banker only:</b> contestants look away. 10 rounds, 8 cases each (80 different players). Round 1 is Contestant 1’s defender, round 2 is Contestant 2’s defender, and so on. One line per case: <code>Country | Player | Rating | Hint</code>. Within each round, list the players in tier order: lines 1–2 really good, 3–4 good, 5–6 decent, 7–8 average (the game shuffles the case numbers, so tiers stay hidden). Contestants only see “Country position”. Write tricky hints that fit several players, not just one. Each contestant looks at 4 cases per round, sees each hint, and decides whether each new case replaces their main case. The player is revealed only after the 4th choice. You can put several clues in one hint by separating them with semicolons.</p>';
+ let h='<div class="eyebrow">Banker setup</div><h1>⚽ Football Deal or No Deal</h1><p class="lead"><b>Banker only:</b> contestants look away. 12 rounds, 8 cases each (96 different players). Round 1 is Contestant 1’s goalkeeper, round 2 is Contestant 2’s goalkeeper, and so on. One line per case: <code>Country | Player | Rating | Hint</code>. Within each round, list the players in tier order: lines 1–2 really good, 3–4 good, 5–6 decent, 7–8 average (the game shuffles the case numbers, so tiers stay hidden). Contestants only see “Country position”. Write tricky hints that fit several players, not just one. Each contestant looks at 4 cases per round, sees each hint, and decides whether each new case replaces their main case. The player is revealed only after the 4th choice. You can put several clues in one hint by separating them with semicolons.</p>';
  h+='<div class="card names"><input id="n0" placeholder="Contestant 1" value="'+esc(S.names[0])+'"><input id="n1" placeholder="Contestant 2" value="'+esc(S.names[1])+'"></div>';
- h+='<div class="rg">';for(let r=0;r<10;r++)h+='<div class="rb"><h2>Round '+(r+1)+' · Contestant '+(who(r)+1)+' · '+pos(r)+'</h2><textarea id="t'+r+'" rows="8" placeholder="Spain | Rodri | 92 | Man City">'+esc(S.raw[r])+'</textarea></div>';h+='</div>';
- h+='<div class="btns"><button class="alt" onclick="setup(true)">Load random example (80 players)</button><button onclick="start()">Start game</button></div><p id="err" style="color:var(--bad)"></p>';
+ h+='<div class="rg">';for(let r=0;r<N;r++)h+='<div class="rb"><h2>Round '+(r+1)+' · Contestant '+(who(r)+1)+' · '+pos(r)+'</h2><textarea id="t'+r+'" rows="8" placeholder="Spain | Rodri | 92 | Man City">'+esc(S.raw[r])+'</textarea></div>';h+='</div>';
+ h+='<div class="btns"><button class="alt" onclick="setup(true)">Load random example (96 players)</button><button onclick="start()">Start game</button></div><p id="err" style="color:var(--bad)"></p>';
  A.innerHTML=h;window.scrollTo(0,0);
 }
 function start(){
  S.names=[document.getElementById('n0').value.trim()||'Player 1',document.getElementById('n1').value.trim()||'Player 2'];
- S.raw=[...Array(10)].map((_,r)=>document.getElementById('t'+r).value);
+ S.raw=[...Array(N)].map((_,r)=>document.getElementById('t'+r).value);
  const err=document.getElementById('err'),seen={};
  S.rounds=[];
- for(let r=0;r<10;r++){
+ for(let r=0;r<N;r++){
   const cs=S.raw[r].split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]||a[1]).map((a,i)=>({tier:i>>1,label:a[0]+' '+pos(r).toLowerCase(),player:a[1]||'',rating:+a[2]||0,hint:a[3]||'No hint'}));
   if(cs.length!=8||cs.some(c=>!c.label.trim()||!c.player)){err.textContent='Round '+(r+1)+' needs exactly 8 lines, each with a country and a player.';return}
-  for(const c of cs){const k=c.player.toLowerCase();if(seen[k]){err.textContent='Duplicate player: '+c.player+' (rounds '+seen[k]+' and '+(r+1)+'). All 80 must be different.';return}seen[k]=r+1}
+  for(const c of cs){const k=c.player.toLowerCase();if(seen[k]){err.textContent='Duplicate player: '+c.player+' (rounds '+seen[k]+' and '+(r+1)+'). All 96 must be different.';return}seen[k]=r+1}
   S.rounds.push(shuffle(cs));
  }
  g={r:0,step:0,team:[[],[]],bk:g?g.bk:false};play();
 }
-function team(){return [0,1].map(p=>'<div class="card"><b>'+esc(S.names[p])+'</b>’s team so far<p>'+(g.team[p].length?g.team[p].map((c,i)=>'<span class="tag">'+POS[i].slice(0,3).toUpperCase()+'</span>'+esc(c.player)).join('<br>'):'Nobody yet')+'</p></div>').join('')}
+function team(){return [0,1].map(p=>'<div class="card"><b>'+esc(S.names[p])+'</b>’s team so far<p>'+(g.team[p].length?g.team[p].map((c,i)=>'<span class="tag">'+POSAB[i]+'</span>'+esc(c.player)).join('<br>'):'Nobody yet')+'</p></div>').join('')}
 function play(){
  let h='';
  if(g.step<3){
   const r=g.r,cs=S.rounds[r],p=who(r);
-  h='<div class="prog"><span>Round '+(r+1)+' of 10</span><i style="--p:'+((r+1)*10)+'%"></i></div><div class="eyebrow">'+pos(r)+'</div><h1>'+esc(S.names[p])+'’s pick</h1><button class="alt tg" onclick="tgl()">👁 Banker view: '+(g.bk?'On':'Off')+'</button>';
+  h='<div class="prog"><span>Round '+(r+1)+' of '+N+'</span><i style="--p:'+Math.round((r+1)*100/N)+'%"></i></div><div class="eyebrow">'+pos(r)+'</div><h1>'+esc(S.names[p])+'’s pick</h1><button class="alt tg" onclick="tgl()">👁 Banker view: '+(g.bk?'On':'Off')+'</button>';
   if(g.step==0){h+='<p>Choose case 1 of 4 to see its hint.</p><div class="cases">'+cs.map((c,k)=>'<button class="case" onclick="pickCase('+k+')">'+bc(k+1)+'<span>'+esc(c.label)+'</span></button>').join('')+'</div>'}
   else if(g.step==1){const m=cs[g.held];
    h+='<div class="card"><div class="eyebrow">Case 1 of 4 · your main case for now</div><div class="big">'+esc(m.label)+'</div>'+hnt(m)+'</div><div class="btns"><button onclick="nextPick()">Choose case 2 of 4</button></div>'}
@@ -286,14 +373,33 @@ function play(){
    h+='<div class="card"><div class="eyebrow">All 4 cases chosen · your main case</div><div class="big">'+esc(m.label)+'</div>'+hnt(m)+'</div><div class="btns"><button class="gold" onclick="lock()">Reveal my player</button></div>'}
   else{const c=cs[g.fin];h+='<div class="card">'+(g.sw?'Switched '+g.sw+(g.sw>1?' times':' time'):'Never switched')+'<div class="big">'+esc(c.player)+'</div><p>'+esc(c.label)+' · '+TIER[c.tier]+(c.rating?' · rating '+c.rating:'')+'</p></div><div class="btns"><button onclick="next()">'+(r<9?'Next round':'See final teams')+'</button></div>'}
   h+=team();
- }else{
-  const t=g.team.map(x=>x.reduce((a,c)=>a+(c.rating||4-c.tier),0));
-  h='<h1>Final teams</h1>'+[0,1].map(p=>'<div class="card"><b>'+esc(S.names[p])+'</b>'+(t[0]||t[1]?' · total '+t[p]:'')+'<p>'+g.team[p].map((c,i)=>'<span class="tag">'+POS[i].slice(0,3).toUpperCase()+'</span>'+esc(c.player)+' <small>('+esc(c.label)+')</small>').join('<br>')+'</p></div>').join('');
-  h+=(t[0]||t[1])?(t[0]==t[1]?'<p class="big">It’s a draw!</p>':'<p class="big ok">🏆 '+esc(S.names[t[0]>t[1]?0:1])+' wins!</p>'):'<p>No ratings were set, so decide the winner yourselves.</p>';
-  h+='<div class="btns"><button onclick="start()">Play again, same setup</button><button class="alt" onclick="setup()">Edit setup</button></div>';
- }
- A.innerHTML=h;window.scrollTo(0,0);
+ }else if(g.step==4){h=matchView()}else{h=lineups()}
+ A.innerHTML=h;if(!(g.step==4&&g.sh>0))window.scrollTo(0,0);
 }
+const rt=c=>c.rating||[92,87,82,76][c.tier];
+const av=a=>a.reduce((x,c)=>x+rt(c),0)/a.length;
+function sn(n){const p=n.split(' ');let l=p.pop();while(p.length&&/^(van|von|de|da|di|dos|del|der|le|el|al|ter|ten)$/i.test(p[p.length-1]))l=p.pop()+' '+l;return l}
+function pitch(p){const T=g.team[p],X=[[150,338],[88,262],[212,262],[88,170],[212,170],[150,84]];
+ return '<svg viewBox="0 0 300 400" class="pt" role="img" aria-label="Lineup"><rect width="300" height="400" rx="16" fill="#1b7f3a"/><g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"><rect x="14" y="14" width="272" height="372"/><path d="M14 200h272"/><circle cx="150" cy="200" r="36"/><rect x="84" y="14" width="132" height="58"/><rect x="84" y="328" width="132" height="58"/></g>'+T.map((c,i)=>'<g><circle cx="'+X[i][0]+'" cy="'+X[i][1]+'" r="17" fill="#ffc83a" stroke="#17140a" stroke-width="2"/><text x="'+X[i][0]+'" y="'+(X[i][1]+5)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#17140a">'+rt(c)+'</text><text x="'+X[i][0]+'" y="'+(X[i][1]+34)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">'+esc(sn(c.player))+'</text></g>').join('')+'</svg>'}
+function lineups(){return '<div class="eyebrow">All 12 picks are in</div><h1>Starting lineups</h1><p class="lead">The match uses the players’ ratings plus a bit of luck, so the better team usually wins but not always.</p><div class="pg">'+[0,1].map(p=>'<div class="card"><h2>'+esc(S.names[p])+'</h2><p>Team rating '+Math.round(av(g.team[p]))+'</p>'+pitch(p)+'</div>').join('')+'</div><div class="btns"><button class="gold" onclick="matchGo()">⚽ Play the match</button><button class="alt" onclick="start()">Play again, same setup</button><button class="alt" onclick="setup()">Edit setup</button></div>'}
+function sim(){const T=g.team,s=T.map(t=>({gk:rt(t[0]),df:av(t.slice(1,3)),md:av(t.slice(3,5)),at:rt(t[5])}));
+ const A=x=>.45*x.at+.35*x.md+.2*x.df,D=x=>.35*x.gk+.45*x.df+.2*x.md;
+ const pois=l=>{const L=Math.exp(-l);let k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1};
+ const ev=[],sc=[0,0],w=[0,.2,.2,2,2,5];
+ [0,1].forEach(i=>{const n=pois(Math.max(.4,Math.min(4,1.5+(A(s[i])-D(s[1-i]))*.09)));
+  for(let k=0;k<n;k++){let x=Math.random()*9.4,j=0;while(j<5&&x>w[j]){x-=w[j];j++}ev.push({m:1+Math.floor(Math.random()*90),t:i,who:T[i][j].player});sc[i]++}});
+ ev.sort((a,b)=>a.m-b.m);
+ let pen=null;if(sc[0]==sc[1]){const p0=Math.max(.25,Math.min(.75,.5+(s[0].gk-s[1].gk)*.012)),win=Math.random()<p0?0:1,lo=3+Math.floor(Math.random()*2);pen={win,sc:win?[lo,lo+1]:[lo+1,lo]}}
+ return {ev,sc,pen}}
+function matchGo(){const id=g.mid=(g.mid||0)+1;g.m=sim();g.sh=0;g.done=false;g.step=4;play();setTimeout(()=>tick(id),1300)}
+function tick(id){if(!g||g.mid!=id||g.step!=4||g.done)return;if(g.sh<g.m.ev.length){g.sh++;play();setTimeout(()=>tick(id),1500)}else{g.done=true;play()}}
+function skip(){g.sh=g.m.ev.length;g.done=true;play()}
+function matchView(){const m=g.m,sh=m.ev.slice(0,g.sh),sc=[0,0];sh.forEach(e=>sc[e.t]++);
+ let h='<div class="eyebrow">'+(g.done?'Full time':'Live')+'</div><h1>Match day</h1><div class="card sb"><div>'+esc(S.names[0])+'</div><div class="score">'+sc[0]+' – '+sc[1]+'</div><div>'+esc(S.names[1])+'</div></div>';
+ h+='<div class="card">'+(sh.length?sh.map(e=>'<div class="ev">⚽ <b>'+e.m+'’</b> '+esc(e.who)+' <span>('+esc(S.names[e.t])+')</span></div>').join(''):'<p>'+(g.done?'No goals. A 0–0 draw.':'Kick-off…')+'</p>')+'</div>';
+ if(g.done){const w=m.pen?m.pen.win:(sc[0]>sc[1]?0:1);h+=(m.pen?'<p class="big">Penalties: '+m.pen.sc[0]+' – '+m.pen.sc[1]+'</p>':'')+'<p class="big ok">🏆 '+esc(S.names[w])+' wins!</p><div class="btns"><button onclick="matchGo()">Simulate again</button><button class="alt" onclick="start()">Play again, same setup</button><button class="alt" onclick="setup()">Edit setup</button></div>'}
+ else h+='<div class="btns"><button class="alt" onclick="skip()">Skip to full time</button></div>';
+ return h}
 function hnt(c){return '<div class="hint">Hint: '+esc(c.hint).split(';').join('<br>')+'</div>'+(g.bk?'<div class="bk">🔒 Banker only: <b>'+esc(c.player)+'</b> · '+TIER[c.tier]+(c.rating?' · rating '+c.rating:'')+'</div>':'')}
 function tgl(){g.bk=!g.bk;play()}
 function pickCase(k){g.held=k;g.seen=[k];g.picks=1;g.sw=0;g.step=1;play()}
@@ -301,6 +407,6 @@ function nextPick(){g.step=.5;play()}
 function choose(k){g.cur=k;g.seen.push(k);g.picks++;g.step=1.5;play()}
 function keepNew(y){if(y){g.held=g.cur;g.sw++}g.step=g.picks<4?.5:1.8;play()}
 function lock(){g.fin=g.held;g.step=2;play()}
-function next(){g.team[who(g.r)].push(S.rounds[g.r][g.fin]);if(g.r<9){g.r++;g.step=0}else g.step=3;play()}
+function next(){g.team[who(g.r)].push(S.rounds[g.r][g.fin]);if(g.r<N-1){g.r++;g.step=0}else g.step=3;play()}
 setup();
 </script></body></html>
