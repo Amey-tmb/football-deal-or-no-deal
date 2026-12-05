@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<title>Football Deal or No Deal</title>
+<style>
+:root{--bg:#f3f1ea;--card:#fff;--ink:#14201a;--mut:#5d6a62;--acc:#12a150;--acc-ink:#fff;--gold:#f2b705;--line:#e1ded2;--bad:#c0392b;--sh:0 1px 2px rgba(20,32,26,.06),0 10px 28px rgba(20,32,26,.07);
+--disp:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09110d;--card:#111c16;--ink:#edf5ef;--mut:#8fa397;--acc:#2fd37a;--acc-ink:#04140a;--gold:#ffc83a;--line:#203227;--bad:#ff7a6b;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#09110d;--card:#111c16;--ink:#edf5ef;--mut:#8fa397;--acc:#2fd37a;--acc-ink:#04140a;--gold:#ffc83a;--line:#203227;--bad:#ff7a6b;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;background:radial-gradient(900px 380px at 50% -120px,color-mix(in srgb,var(--acc) 16%,transparent),transparent),var(--bg)}
+main{max-width:820px;margin:0 auto;padding:28px 18px 56px}
+h1{font:800 clamp(2rem,6vw,2.8rem)/1.02 var(--disp);text-transform:uppercase;letter-spacing:.02em;margin:0 0 10px}
+h2{font:700 1.15rem/1.2 var(--disp);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+p{margin:6px 0;color:var(--mut)}
+.lead{max-width:62ch;font-size:.95rem}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+code{font:12px ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:var(--sh)}
+button{font:700 .95rem var(--body);cursor:pointer;border:0;border-radius:999px;padding:12px 24px;background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 30%,transparent);transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 70%,transparent);outline-offset:2px}
+button.alt{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+button.gold{background:var(--gold);color:#1a1400;box-shadow:0 4px 14px color-mix(in srgb,var(--gold) 35%,transparent)}
+button:disabled{opacity:.35;cursor:not-allowed}
+input,textarea{font:14px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:100%}
+textarea{font:12.5px/1.65 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-top:22px}
+.rb h2{display:flex;align-items:center;gap:8px}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:14px}
+.case{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 10px 14px;min-height:150px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);transition:transform .18s,border-color .18s}
+.case:hover{transform:translateY(-4px);border-color:var(--gold);filter:none}
+.case svg{width:96px;height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.case span{font-size:.82rem;font-weight:600;color:var(--mut)}
+.tag{display:inline-block;font:700 .68rem var(--body);letter-spacing:.1em;padding:3px 9px;border-radius:999px;background:var(--acc);color:var(--acc-ink);margin-right:8px;vertical-align:middle}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.big{font:800 1.9rem/1.1 var(--disp);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);margin:4px 0}
+.hint{background:color-mix(in srgb,var(--gold) 14%,transparent);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:8px 12px;margin:10px 0 2px;color:var(--ink);font-size:.95rem}
+.ok{color:var(--acc)}
+.prog{margin:0 0 22px}.prog span{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.prog i{display:block;height:5px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}
+.prog i::after{content:"";display:block;height:100%;width:var(--p);background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:9px}
+.bc-b{fill:url(#bcg)}.bc-h{fill:none;stroke:#8a6500;stroke-width:5;stroke-linecap:round}
+.bc-l{stroke:rgba(0,0,0,.28);stroke-width:2}.bc-p{fill:#17140a}.bc-t{fill:#ffc83a;font:800 22px "Barlow Condensed",Impact,sans-serif}.bc-k{fill:#8a6500}
+@media (max-width:480px){.names{grid-template-columns:1fr}.rg{grid-template-columns:1fr}}
+</style></head><body><main id="app"></main>
+<script>
+const POS=['Defender','Defender','Midfielder','Midfielder','Attacker'];
+const EX=`Italy|Paolo Maldini|95|Spent more than 20 years with one club
+Italy|Fabio Cannavaro|92|Won a major individual award that rarely goes to defenders
+Brazil|Dani Alves|90|Has played professionally in at least four countries
+France|Lilian Thuram|88|Won a World Cup and a European Championship
+England|John Stones|84|Has won the Premier League more than three times
+Croatia|Joško Gvardiol|84|Young defender who moved for a large fee in the last few years
+England|Chris Smalling|78|Has played in both the Premier League and Serie A
+England|Gary Cahill|79|Won a Premier League title after moving from a smaller club
+Spain|Sergio Ramos|92|Has scored in a Champions League final
+Netherlands|Virgil van Dijk|92|Has worn the captain’s armband for club and country
+England|Rio Ferdinand|88|Has won more than three league titles in England
+England|John Terry|88|Spent almost his whole career at a club in a capital city
+England|Kyle Walker|83|Has won the Premier League more than once as a right-sided defender
+Netherlands|Matthijs de Ligt|83|Captained a famous club as a teenager
+Slovakia|Martin Škrtel|78|Spent most of his peak years at one English club
+Northern Ireland|Jonny Evans|77|Came through a famous academy and returned to it later
+Germany|Philipp Lahm|91|Has played both full-back and central midfield for a top club
+Brazil|Roberto Carlos|91|Known more for long-range set pieces than defending
+Serbia|Nemanja Vidić|88|Has won both the Premier League and the Champions League
+Spain|Dani Carvajal|87|Right-sided defender who came through a club academy and left on loan once
+Argentina|Nicolás Otamendi|82|Has played in Portugal, Spain and England
+England|Ben White|82|Has moved clubs for a large fee within England
+England|Phil Jones|75|Moved to a big club at 19 from a smaller one
+Cameroon|Joel Matip|79|Joined an English club on a free transfer from a German one
+Brazil|Cafu|91|Has played in more than one World Cup final
+Spain|Carles Puyol|91|Has won a World Cup and several Champions Leagues
+Brazil|Marcelo|86|Left-sided defender who has won more than one European Cup
+France|Raphaël Varane|86|Won a World Cup and several Champions Leagues before turning 26
+Argentina|Lisandro Martínez|82|Defender who is shorter than most in his position
+England|Harry Maguire|80|Moved for a record fee for a player in his position
+England|Craig Dawson|76|Has played in both the Midlands and London
+England|Conor Coady|75|Has captained an English top-flight club
+France|Zinedine Zidane|96|Has won a World Cup and the Champions League
+Spain|Andrés Iniesta|94|Has scored a goal that decided a major final
+Italy|Andrea Pirlo|90|Has played for both sides of a city derby
+Brazil|Kaká|90|Has played in Italy, Spain and the USA
+Brazil|Casemiro|85|Has played for both a Spanish giant and an English giant
+France|Paul Pogba|85|Has returned to a former club after leaving
+England|Jordan Henderson|78|Has captained a club to a European trophy
+England|James Milner|77|Has played for many English top-flight clubs in many positions
+Spain|Xavi|93|Has managed a club he once played for
+Croatia|Luka Modrić|93|Has lifted the Champions League at least five times
+Spain|Sergio Busquets|90|Has won the World Cup and later played in MLS
+England|Steven Gerrard|90|Spent nearly his whole career at one English club
+Argentina|Alexis Mac Allister|85|Has won a World Cup and played in England
+Italy|Jorginho|84|Was born outside the country he plays internationally for
+England|Jack Wilshere|76|Came through an English academy and had a career hit by injuries
+Belgium|Marouane Fellaini|77|Known for a distinctive hairstyle and aerial ability
+Brazil|Ronaldinho|93|Has won a World Cup and the Champions League
+Belgium|Kevin De Bruyne|92|Has played in both Germany and England
+England|Jude Bellingham|90|Has played in both Germany and Spain
+England|Frank Lampard|89|Spent most of his career in London
+Argentina|Rodrigo De Paul|84|Has won a major international trophy with a South American team
+Spain|Gavi|83|Made his senior international debut as a teenager
+Netherlands|Nigel de Jong|76|Hard-tackling defensive midfielder who played in the Premier League
+Switzerland|Granit Xhaka|79|Has captained a club in England and played in Germany
+Germany|Toni Kroos|92|Has won multiple Champions Leagues and a World Cup
+Spain|Rodri|92|Holding midfielder who has won major individual awards
+France|N’Golo Kanté|89|Won a league title with a club nobody expected to win it
+Ivory Coast|Yaya Touré|89|Has won league titles in both Spain and England
+Scotland|Scott McTominay|82|Came through an academy and later moved abroad
+Brazil|Fabinho|83|Has played in France, England and Saudi Arabia
+England|Scott Parker|75|Has played for several London clubs
+England|Tom Cleverley|72|Has played for both Aston Villa and Manchester United
+Argentina|Lionel Messi|99|Has won a World Cup and league titles in two countries
+Brazil|Ronaldo Nazário|96|Has played for both Milan clubs and a Spanish giant
+France|Thierry Henry|90|Has played in England, Spain and the USA
+France|Karim Benzema|90|Has won the Ballon d’Or in the last decade
+South Korea|Son Heung-min|85|Has won individual Premier League honours as an Asian player
+Brazil|Roberto Firmino|84|Played centrally but dropped deep to create for others
+England|Danny Welbeck|76|Has played for both Manchester United and Arsenal
+England|Andy Carroll|74|Left his boyhood club for a big fee
+Portugal|Cristiano Ronaldo|97|Has won the Champions League with more than one club
+France|Kylian Mbappé|94|Has scored in a World Cup final
+Egypt|Mohamed Salah|89|Has played in Italy and England
+Poland|Robert Lewandowski|89|Has won the league in both Germany and Spain
+Brazil|Gabriel Jesus|83|Has played for Manchester City and a London club
+France|Olivier Giroud|82|Tall target man who has won a World Cup
+England|Peter Crouch|75|Tall striker who played for many English clubs
+England|Jermain Defoe|78|Has played in both England and Scotland’s top flights`.split('\n');
+const EXTRA=`D|0|Italy|Franco Baresi|93|One-club man who captained his country in a World Cup final
+D|0|Germany|Franz Beckenbauer|94|Won the World Cup as both a player and a manager
+D|0|England|Bobby Moore|91|Lifted a World Cup as captain on home soil
+D|0|Italy|Alessandro Nesta|91|Has played in Rome, Milan and Canada
+D|1|Spain|Gerard Piqué|88|Once played for Manchester United before returning to his boyhood club
+D|1|France|Marcel Desailly|88|Won the Champions League with two different clubs in consecutive years
+D|1|Portugal|Pepe|87|Kept playing professionally into his forties
+D|1|Germany|Antonio Rüdiger|86|Has played in Italy, England and Spain
+D|2|Spain|Jordi Alba|85|Left-sided defender who returned to a former club after leaving it
+D|2|Spain|Aymeric Laporte|84|Played for one national team as a youth and another as a senior
+D|2|England|Reece James|83|Came through the academy of the club he captains
+D|2|Spain|Marc Cucurella|80|Moved between two English clubs after a spell at Getafe
+D|3|England|Ryan Shawcross|76|Long-serving captain of a mid-table English club
+D|3|England|Steve Cook|74|Captained a club from the south coast of England
+D|3|England|James Tomkins|75|Came through a London academy and later moved across the capital
+D|3|England|Curtis Davies|74|Has played for both Aston Villa and Hull City
+M|0|France|Michel Platini|93|Won the Ballon d’Or three years in a row
+M|0|Germany|Lothar Matthäus|92|Has played in five World Cups
+M|0|Netherlands|Ruud Gullit|92|Won the Ballon d’Or and later managed in London
+M|0|Brazil|Zico|93|Brazilian number 10 who later coached a national team in Asia
+M|1|England|Paul Scholes|89|One-club man who retired twice
+M|1|Ireland|Roy Keane|88|Captained a club to a treble in 1999
+M|1|France|Patrick Vieira|89|Captain of an unbeaten league-winning team
+M|1|France|Claude Makélélé|87|Defensive midfielder whose name became a tactical term
+M|2|Ghana|Michael Essien|85|Has played in France, England, Spain and Italy
+M|2|England|Declan Rice|85|Left one London club for another
+M|2|Spain|Mikel Arteta|83|Has captained a club he later managed
+M|2|Nigeria|Wilfred Ndidi|82|Moved from Belgium to England
+M|3|England|Gareth Barry|77|Has made more Premier League appearances than almost anyone
+M|3|Scotland|Darren Fletcher|78|Reached a Champions League final but missed it through suspension
+M|3|Australia|Mile Jedinak|74|Captained a national team at a World Cup
+M|3|England|Joey Barton|74|Has played in both the Premier League and Ligue 1
+A|0|Argentina|Diego Maradona|98|Won two Serie A titles at a club outside the northern powers
+A|0|Brazil|Pelé|98|Won three World Cups
+A|0|Netherlands|Johan Cruyff|96|Has a famous turn named after him
+A|1|Sweden|Zlatan Ibrahimović|90|Has played in six or more countries
+A|1|Brazil|Neymar|90|Has played in South America, Spain, France and Saudi Arabia
+A|1|Uruguay|Luis Suárez|89|Has won the Golden Boot in more than one European league
+A|2|Argentina|Carlos Tevez|85|Has played for both Manchester clubs
+A|2|Bosnia and Herzegovina|Edin Džeko|84|Has played in Germany, England, Italy and Turkey
+A|2|Bulgaria|Dimitar Berbatov|84|Moved between two English clubs for a big fee after scoring freely at the first
+A|3|England|Emile Heskey|74|Physical striker known more for hold-up play than goals
+A|3|England|Kevin Davies|73|Spent a decade as a physical forward at a northern club
+A|3|England|Kevin Phillips|77|Won the European Golden Shoe at a club outside the big sides
+D|0|Netherlands|Jaap Stam|91|Part of a treble-winning squad before moving to Italy
+D|0|Netherlands|Ronald Koeman|91|Scored a European Cup final winner as a defender
+D|0|Argentina|Daniel Passarella|91|Captained his country to a World Cup win as a goal-scoring defender
+D|0|Italy|Gaetano Scirea|92|Won every major European club trophy with one Italian club
+D|0|Portugal|Rúben Dias|91|Joined his club from Benfica and won Player of the Season in year one
+D|0|Brazil|Marquinhos|91|Played in Italy before moving to Paris
+D|1|England|Ashley Cole|88|Left-back who moved between London clubs in a controversial transfer
+D|1|Italy|Leonardo Bonucci|87|Left Juventus for AC Milan and then went back
+D|1|Italy|Giorgio Chiellini|88|Captained his country to a European title after 17 years at one club
+D|1|Germany|Jérôme Boateng|86|Has a brother who played international football for another country
+D|1|Argentina|Javier Zanetti|88|Played more than 850 games for one club
+D|1|Serbia|Branislav Ivanović|86|Scored a late winner in a European final as a defender
+D|2|England|Kieran Trippier|83|Right-back and free-kick taker who moved to Spain and then back to England
+D|2|Senegal|Kalidou Koulibaly|84|Has played in Italy, England and Saudi Arabia
+D|2|Germany|Mats Hummels|84|Returned to a former club after a spell at its biggest rival
+D|2|Scotland|Andy Robertson|84|Left-back who went from a Scottish club to Hull City to a European champion
+D|2|France|Benjamin Pavard|83|Scored a famous volley at a World Cup
+D|2|England|Luke Shaw|82|Moved to a big club from Southampton as a teenager
+D|3|England|Wes Morgan|74|Captained a team that won the league at 5000-1
+D|3|England|Leighton Baines|79|Left-back known for penalties and free-kicks at Everton
+D|3|England|Danny Rose|77|Left-back who played in a Champions League final for Tottenham
+D|3|England|Wes Brown|78|Won multiple league titles and a Champions League with one club
+D|3|England|Michael Dawson|77|Central defender who spent most of his career at Tottenham
+D|3|England|Ryan Bertrand|75|Played in a Champions League final as a young left-back
+M|0|England|Bobby Charlton|92|Survived an air disaster and won a World Cup
+M|0|Denmark|Michael Laudrup|91|Played for both Barcelona and Real Madrid
+M|0|Czech Republic|Pavel Nedvěd|91|Won the Ballon d’Or while at an Italian club
+M|0|Spain|Xabi Alonso|91|Won a World Cup and later led a club to an unbeaten league title as manager
+M|0|Netherlands|Frank Rijkaard|91|Won the Champions League as a player with Milan and as a manager with Barcelona
+M|0|England|Paul Gascoigne|91|Played for Tottenham, Lazio and Rangers
+M|1|Germany|Michael Ballack|88|Missed a World Cup final through suspension
+M|1|Spain|Cesc Fàbregas|88|Left Arsenal for Barcelona and returned to London with Chelsea
+M|1|Spain|David Silva|88|Played for a Manchester club before finishing his career back in Spain
+M|1|Germany|İlkay Gündoğan|87|Has played for Manchester City twice
+M|1|Spain|Thiago Alcântara|87|Son of a World Cup winner
+M|1|Portugal|Bernardo Silva|89|Moved from Monaco to Manchester City
+M|2|Germany|Joshua Kimmich|85|Plays at right-back and in midfield for his club
+M|2|Italy|Marco Verratti|85|Italian playmaker who spent a decade in Paris
+M|2|Serbia|Sergej Milinković-Savić|84|Tall midfielder who played for Lazio before Saudi Arabia
+M|2|Ghana|Thomas Partey|83|Moved from Atlético Madrid to Arsenal
+M|2|Croatia|Mateo Kovačić|84|Has played for Inter, Real Madrid, Chelsea and Manchester City
+M|2|Croatia|Marcelo Brozović|83|Played in a World Cup final and later moved to Saudi Arabia
+M|3|England|Michael Carrick|79|Won the Champions League with a Manchester club after Tottenham
+M|3|England|Lee Cattermole|72|Combative midfielder known for his time at Sunderland
+M|3|Canada|Owen Hargreaves|78|Born in Canada and played for England
+M|3|England|Danny Drinkwater|76|Won the Premier League and then moved to a bigger London club
+M|3|Brazil|Ramires|79|Scored a famous chip in a Champions League semi-final
+M|3|England|James Ward-Prowse|78|Set-piece specialist who passed Beckham’s Premier League free-kick tally
+A|0|Norway|Erling Haaland|93|His father also played in the Premier League
+A|0|Portugal|Eusébio|93|Top scorer at a World Cup for a team that finished third
+A|0|Germany|Gerd Müller|94|Held the Bundesliga single-season goals record for decades
+A|0|Hungary|Ferenc Puskás|95|Played international football for both Hungary and Spain
+A|1|England|Wayne Rooney|89|Moved from Everton to Manchester United as a teenager
+A|1|Ivory Coast|Didier Drogba|89|Scored an equaliser and the winning penalty in a Champions League final
+A|1|Brazil|Vinícius Júnior|89|Scored the winner in a Champions League final
+A|1|England|Harry Kane|89|Won the Golden Boot at a World Cup
+A|2|Belgium|Romelu Lukaku|85|Has played for Chelsea, Manchester United and Inter
+A|2|Croatia|Mario Mandžukić|83|Has played for Bayern, Atlético Madrid and Juventus
+A|2|England|Raheem Sterling|84|Moved from Liverpool to Manchester City as a young winger
+A|2|France|Alexandre Lacazette|82|Left Lyon for Arsenal and later returned to Lyon
+A|3|England|Jamie Vardy|78|Went from non-league football to Premier League champion
+A|3|Trinidad and Tobago|Dwight Yorke|79|Won a treble with a Manchester club and was born in the Caribbean
+A|3|England|Michael Owen|79|Scored a famous solo goal against Argentina at a World Cup as a teenager
+A|3|England|Daniel Sturridge|77|Has played for both Chelsea and Liverpool`.split('\n');
+let SEEN=new Set();
+function pools(){const P={D:[[],[],[],[]],M:[[],[],[],[]],A:[[],[],[],[]]};EX.forEach((l,i)=>{const r=i>>3,t=(i&7)>>1;P[r<4?'D':r<8?'M':'A'][t].push(l)});EXTRA.forEach(l=>{const [k,t,...x]=l.split('|');P[k][+t].push(x.join('|'))});return P}
+function deal(){const P=pools();Object.values(P).forEach(x=>x.forEach(a=>{shuffle(a);a.sort((u,v)=>SEEN.has(v)-SEEN.has(u))}));S.raw=[...Array(10)].map((_,r)=>{const k=r<4?'D':r<8?'M':'A',o=[];for(let t=0;t<4;t++)o.push(P[k][t].pop(),P[k][t].pop());return o.join('\n')});SEEN=new Set(S.raw.join('\n').split('\n'))}
+let S={names:['Player 1','Player 2'],raw:Array(10).fill('')},g=null;
+const A=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};const TIER=['Really good','Good','Decent','Average'];const who=r=>r%2,pos=r=>POS[r>>1];
+
+function bc(n){return '<svg viewBox="0 0 100 78" aria-hidden="true"><defs><linearGradient id="bcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd966"/><stop offset="1" stop-color="#d99a00"/></linearGradient></defs><path class="bc-h" d="M34 18V9a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v9"/><rect class="bc-b" x="3" y="16" width="94" height="58" rx="9"/><path class="bc-l" d="M3 38h94"/><rect class="bc-k" x="12" y="33" width="9" height="10" rx="2"/><rect class="bc-k" x="79" y="33" width="9" height="10" rx="2"/><rect class="bc-p" x="32" y="28" width="36" height="28" rx="5"/><text class="bc-t" x="50" y="49" text-anchor="middle">'+n+'</text></svg>'}
+function setup(ex){
+ const n0=document.getElementById('n0');if(n0)S.names=[n0.value,document.getElementById('n1').value];if(ex)deal();
+ let h='<div class="eyebrow">Banker setup</div><h1>⚽ Football Deal or No Deal</h1><p class="lead"><b>Banker only:</b> contestants look away. 10 rounds, 8 cases each (80 different players). Round 1 is Contestant 1’s defender, round 2 is Contestant 2’s defender, and so on. One line per case: <code>Country | Player | Rating | Hint</code>. Within each round, list the players in tier order: lines 1–2 really good, 3–4 good, 5–6 decent, 7–8 average (the game shuffles the case numbers, so tiers stay hidden). Contestants only see “Country position”. Write tricky hints that fit several players, not just one. The Banker makes up to 3 swap offers per round, each with a new hint, and you can put several clues in one hint by separating them with semicolons.</p>';
+ h+='<div class="card names"><input id="n0" placeholder="Contestant 1" value="'+esc(S.names[0])+'"><input id="n1" placeholder="Contestant 2" value="'+esc(S.names[1])+'"></div>';
+ h+='<div class="rg">';for(let r=0;r<10;r++)h+='<div class="rb"><h2>Round '+(r+1)+' · Contestant '+(who(r)+1)+' · '+pos(r)+'</h2><textarea id="t'+r+'" rows="8" placeholder="Spain | Rodri | 92 | Man City">'+esc(S.raw[r])+'</textarea></div>';h+='</div>';
+ h+='<div class="btns"><button class="alt" onclick="setup(true)">Load random example (80 players)</button><button onclick="start()">Start game</button></div><p id="err" style="color:var(--bad)"></p>';
+ A.innerHTML=h;window.scrollTo(0,0);
+}
+function start(){
+ S.names=[document.getElementById('n0').value.trim()||'Player 1',document.getElementById('n1').value.trim()||'Player 2'];
+ S.raw=[...Array(10)].map((_,r)=>document.getElementById('t'+r).value);
+ const err=document.getElementById('err'),seen={};
+ S.rounds=[];
+ for(let r=0;r<10;r++){
+  const cs=S.raw[r].split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(a=>a[0]||a[1]).map((a,i)=>({tier:i>>1,label:a[0]+' '+pos(r).toLowerCase(),player:a[1]||'',rating:+a[2]||0,hint:a[3]||'No hint'}));
+  if(cs.length!=8||cs.some(c=>!c.label.trim()||!c.player)){err.textContent='Round '+(r+1)+' needs exactly 8 lines, each with a country and a player.';return}
+  for(const c of cs){const k=c.player.toLowerCase();if(seen[k]){err.textContent='Duplicate player: '+c.player+' (rounds '+seen[k]+' and '+(r+1)+'). All 80 must be different.';return}seen[k]=r+1}
+  S.rounds.push(shuffle(cs));
+ }
+ g={r:0,step:0,team:[[],[]]};play();
+}
+function team(){return [0,1].map(p=>'<div class="card"><b>'+esc(S.names[p])+'</b>’s team so far<p>'+(g.team[p].length?g.team[p].map((c,i)=>'<span class="tag">'+POS[i].slice(0,3).toUpperCase()+'</span>'+esc(c.player)).join('<br>'):'Nobody yet')+'</p></div>').join('')}
+function play(){
+ let h='';
+ if(g.step<3){
+  const r=g.r,cs=S.rounds[r],p=who(r);
+  h='<div class="prog"><span>Round '+(r+1)+' of 10</span><i style="--p:'+((r+1)*10)+'%"></i></div><div class="eyebrow">'+pos(r)+'</div><h1>'+esc(S.names[p])+'’s pick</h1>';
+  if(g.step==0){h+='<p>Choose one of the 8 cases.</p><div class="cases">'+cs.map((c,k)=>'<button class="case" onclick="pickCase('+k+')">'+bc(k+1)+'<span>'+esc(c.label)+'</span></button>').join('')+'</div>'}
+  else if(g.step==1){const m=cs[g.held],o=cs[g.off];
+   h+='<div class="card">You hold: <b>'+esc(m.label)+'</b> (case '+(g.held+1)+')'+(g.hh?'<div class="hint">Its hint: '+esc(g.hh).split(';').join('<br>')+'</div>':'')+'</div><div class="card">📞 Offer '+g.n+' of 3: swap for <b>'+esc(o.label)+'</b> (case '+(g.off+1)+')<div class="hint">Hint: '+esc(o.hint).split(';').join('<br>')+'</div></div><div class="btns"><button onclick="decide(true)">Swap</button><button class="gold" onclick="decide(false)">Continue with mine</button></div>'}
+  else{const c=cs[g.fin];h+='<div class="card">'+(g.sw?'Swapped '+g.sw+(g.sw>1?' times':' time'):'Never swapped')+'<div class="big">'+esc(c.player)+'</div><p>'+esc(c.label)+' · '+TIER[c.tier]+(c.rating?' · rating '+c.rating:'')+'</p></div><div class="btns"><button onclick="next()">'+(r<9?'Next round':'See final teams')+'</button></div>'}
+  h+=team();
+ }else{
+  const t=g.team.map(x=>x.reduce((a,c)=>a+(c.rating||4-c.tier),0));
+  h='<h1>Final teams</h1>'+[0,1].map(p=>'<div class="card"><b>'+esc(S.names[p])+'</b>'+(t[0]||t[1]?' · total '+t[p]:'')+'<p>'+g.team[p].map((c,i)=>'<span class="tag">'+POS[i].slice(0,3).toUpperCase()+'</span>'+esc(c.player)+' <small>('+esc(c.label)+')</small>').join('<br>')+'</p></div>').join('');
+  h+=(t[0]||t[1])?(t[0]==t[1]?'<p class="big">It’s a draw!</p>':'<p class="big ok">🏆 '+esc(S.names[t[0]>t[1]?0:1])+' wins!</p>'):'<p>No ratings were set, so decide the winner yourselves.</p>';
+  h+='<div class="btns"><button onclick="start()">Play again, same setup</button><button class="alt" onclick="setup()">Edit setup</button></div>';
+ }
+ A.innerHTML=h;window.scrollTo(0,0);
+}
+function pickCase(k){g.held=k;g.used=[k];g.n=0;g.hh='';g.sw=0;offer()}
+function offer(){if(g.n>=3)return lock();const pool=[...Array(8).keys()].filter(x=>!g.used.includes(x));g.off=pool[Math.floor(Math.random()*pool.length)];g.used.push(g.off);g.n++;g.step=1;play()}
+function decide(sw){if(sw){g.held=g.off;g.hh=S.rounds[g.r][g.off].hint;g.sw++}offer()}
+function lock(){g.fin=g.held;g.step=2;play()}
+function next(){g.team[who(g.r)].push(S.rounds[g.r][g.fin]);if(g.r<9){g.r++;g.step=0}else g.step=3;play()}
+setup();
+</script></body></html>
