@@ -33,6 +33,7 @@ textarea{font:12.5px/1.65 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:14px}
 .case{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 10px 14px;min-height:150px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);transition:transform .18s,border-color .18s}
 .case:hover{transform:translateY(-4px);border-color:var(--gold);filter:none}
+.case:disabled{opacity:.3;cursor:not-allowed}.case:disabled:hover{transform:none;border-color:var(--line)}
 .case svg{width:96px;height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
 .case span{font-size:.82rem;font-weight:600;color:var(--mut)}
 .tag{display:inline-block;font:700 .68rem var(--body);letter-spacing:.1em;padding:3px 9px;border-radius:999px;background:var(--acc);color:var(--acc-ink);margin-right:8px;vertical-align:middle}
@@ -40,6 +41,8 @@ textarea{font:12.5px/1.65 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
 .big{font:800 1.9rem/1.1 var(--disp);text-transform:uppercase;letter-spacing:.02em;color:var(--ink);margin:4px 0}
 .hint{background:color-mix(in srgb,var(--gold) 14%,transparent);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;padding:8px 12px;margin:10px 0 2px;color:var(--ink);font-size:.95rem}
 .ok{color:var(--acc)}
+.tg{padding:6px 14px;font-size:.78rem;margin:0 0 12px}
+.bk{margin-top:10px;padding:8px 12px;border:1px dashed var(--bad);border-radius:10px;color:var(--ink);font-size:.92rem}
 .prog{margin:0 0 22px}.prog span{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .prog i{display:block;height:5px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}
 .prog i::after{content:"";display:block;height:100%;width:var(--p);background:linear-gradient(90deg,var(--acc),var(--gold));border-radius:9px}
@@ -248,7 +251,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 function bc(n){return '<svg viewBox="0 0 100 78" aria-hidden="true"><defs><linearGradient id="bcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd966"/><stop offset="1" stop-color="#d99a00"/></linearGradient></defs><path class="bc-h" d="M34 18V9a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v9"/><rect class="bc-b" x="3" y="16" width="94" height="58" rx="9"/><path class="bc-l" d="M3 38h94"/><rect class="bc-k" x="12" y="33" width="9" height="10" rx="2"/><rect class="bc-k" x="79" y="33" width="9" height="10" rx="2"/><rect class="bc-p" x="32" y="28" width="36" height="28" rx="5"/><text class="bc-t" x="50" y="49" text-anchor="middle">'+n+'</text></svg>'}
 function setup(ex){
  const n0=document.getElementById('n0');if(n0)S.names=[n0.value,document.getElementById('n1').value];if(ex)deal();
- let h='<div class="eyebrow">Banker setup</div><h1>⚽ Football Deal or No Deal</h1><p class="lead"><b>Banker only:</b> contestants look away. 10 rounds, 8 cases each (80 different players). Round 1 is Contestant 1’s defender, round 2 is Contestant 2’s defender, and so on. One line per case: <code>Country | Player | Rating | Hint</code>. Within each round, list the players in tier order: lines 1–2 really good, 3–4 good, 5–6 decent, 7–8 average (the game shuffles the case numbers, so tiers stay hidden). Contestants only see “Country position”. Write tricky hints that fit several players, not just one. The Banker makes up to 3 swap offers per round, each with a new hint, and you can put several clues in one hint by separating them with semicolons.</p>';
+ let h='<div class="eyebrow">Banker setup</div><h1>⚽ Football Deal or No Deal</h1><p class="lead"><b>Banker only:</b> contestants look away. 10 rounds, 8 cases each (80 different players). Round 1 is Contestant 1’s defender, round 2 is Contestant 2’s defender, and so on. One line per case: <code>Country | Player | Rating | Hint</code>. Within each round, list the players in tier order: lines 1–2 really good, 3–4 good, 5–6 decent, 7–8 average (the game shuffles the case numbers, so tiers stay hidden). Contestants only see “Country position”. Write tricky hints that fit several players, not just one. Each contestant looks at 4 cases per round, sees each hint, and decides whether each new case replaces their main case. The player is revealed only after the 4th choice. You can put several clues in one hint by separating them with semicolons.</p>';
  h+='<div class="card names"><input id="n0" placeholder="Contestant 1" value="'+esc(S.names[0])+'"><input id="n1" placeholder="Contestant 2" value="'+esc(S.names[1])+'"></div>';
  h+='<div class="rg">';for(let r=0;r<10;r++)h+='<div class="rb"><h2>Round '+(r+1)+' · Contestant '+(who(r)+1)+' · '+pos(r)+'</h2><textarea id="t'+r+'" rows="8" placeholder="Spain | Rodri | 92 | Man City">'+esc(S.raw[r])+'</textarea></div>';h+='</div>';
  h+='<div class="btns"><button class="alt" onclick="setup(true)">Load random example (80 players)</button><button onclick="start()">Start game</button></div><p id="err" style="color:var(--bad)"></p>';
@@ -265,18 +268,23 @@ function start(){
   for(const c of cs){const k=c.player.toLowerCase();if(seen[k]){err.textContent='Duplicate player: '+c.player+' (rounds '+seen[k]+' and '+(r+1)+'). All 80 must be different.';return}seen[k]=r+1}
   S.rounds.push(shuffle(cs));
  }
- g={r:0,step:0,team:[[],[]]};play();
+ g={r:0,step:0,team:[[],[]],bk:g?g.bk:false};play();
 }
 function team(){return [0,1].map(p=>'<div class="card"><b>'+esc(S.names[p])+'</b>’s team so far<p>'+(g.team[p].length?g.team[p].map((c,i)=>'<span class="tag">'+POS[i].slice(0,3).toUpperCase()+'</span>'+esc(c.player)).join('<br>'):'Nobody yet')+'</p></div>').join('')}
 function play(){
  let h='';
  if(g.step<3){
   const r=g.r,cs=S.rounds[r],p=who(r);
-  h='<div class="prog"><span>Round '+(r+1)+' of 10</span><i style="--p:'+((r+1)*10)+'%"></i></div><div class="eyebrow">'+pos(r)+'</div><h1>'+esc(S.names[p])+'’s pick</h1>';
-  if(g.step==0){h+='<p>Choose one of the 8 cases.</p><div class="cases">'+cs.map((c,k)=>'<button class="case" onclick="pickCase('+k+')">'+bc(k+1)+'<span>'+esc(c.label)+'</span></button>').join('')+'</div>'}
-  else if(g.step==1){const m=cs[g.held],o=cs[g.off];
-   h+='<div class="card">You hold: <b>'+esc(m.label)+'</b> (case '+(g.held+1)+')'+(g.hh?'<div class="hint">Its hint: '+esc(g.hh).split(';').join('<br>')+'</div>':'')+'</div><div class="card">📞 Offer '+g.n+' of 3: swap for <b>'+esc(o.label)+'</b> (case '+(g.off+1)+')<div class="hint">Hint: '+esc(o.hint).split(';').join('<br>')+'</div></div><div class="btns"><button onclick="decide(true)">Swap</button><button class="gold" onclick="decide(false)">Continue with mine</button></div>'}
-  else{const c=cs[g.fin];h+='<div class="card">'+(g.sw?'Swapped '+g.sw+(g.sw>1?' times':' time'):'Never swapped')+'<div class="big">'+esc(c.player)+'</div><p>'+esc(c.label)+' · '+TIER[c.tier]+(c.rating?' · rating '+c.rating:'')+'</p></div><div class="btns"><button onclick="next()">'+(r<9?'Next round':'See final teams')+'</button></div>'}
+  h='<div class="prog"><span>Round '+(r+1)+' of 10</span><i style="--p:'+((r+1)*10)+'%"></i></div><div class="eyebrow">'+pos(r)+'</div><h1>'+esc(S.names[p])+'’s pick</h1><button class="alt tg" onclick="tgl()">👁 Banker view: '+(g.bk?'On':'Off')+'</button>';
+  if(g.step==0){h+='<p>Choose case 1 of 4 to see its hint.</p><div class="cases">'+cs.map((c,k)=>'<button class="case" onclick="pickCase('+k+')">'+bc(k+1)+'<span>'+esc(c.label)+'</span></button>').join('')+'</div>'}
+  else if(g.step==1){const m=cs[g.held];
+   h+='<div class="card"><div class="eyebrow">Case 1 of 4 · your main case for now</div><div class="big">'+esc(m.label)+'</div>'+hnt(m)+'</div><div class="btns"><button onclick="nextPick()">Choose case 2 of 4</button></div>'}
+  else if(g.step==.5){h+='<p class="lead">Choose case '+(g.picks+1)+' of 4. It only replaces your main case if you decide it should.</p><div class="cases">'+cs.map((c,k)=>'<button class="case" '+(g.seen.includes(k)?'disabled':'')+' onclick="choose('+k+')">'+bc(k+1)+'<span>'+esc(c.label)+(k==g.held?' · main':g.seen.includes(k)?' · seen':'')+'</span></button>').join('')+'</div>'}
+  else if(g.step==1.5){const m=cs[g.held],c=cs[g.cur];
+   h+='<div class="card"><div class="eyebrow">Case '+g.picks+' of 4 · new</div><div class="big">'+esc(c.label)+'</div>'+hnt(c)+'</div><div class="card"><div class="eyebrow">Your main case</div><div class="big">'+esc(m.label)+'</div>'+hnt(m)+'</div><div class="btns"><button onclick="keepNew(true)">Make this my main case</button><button class="alt" onclick="keepNew(false)">Keep my current main case</button></div>'}
+  else if(g.step==1.8){const m=cs[g.held];
+   h+='<div class="card"><div class="eyebrow">All 4 cases chosen · your main case</div><div class="big">'+esc(m.label)+'</div>'+hnt(m)+'</div><div class="btns"><button class="gold" onclick="lock()">Reveal my player</button></div>'}
+  else{const c=cs[g.fin];h+='<div class="card">'+(g.sw?'Switched '+g.sw+(g.sw>1?' times':' time'):'Never switched')+'<div class="big">'+esc(c.player)+'</div><p>'+esc(c.label)+' · '+TIER[c.tier]+(c.rating?' · rating '+c.rating:'')+'</p></div><div class="btns"><button onclick="next()">'+(r<9?'Next round':'See final teams')+'</button></div>'}
   h+=team();
  }else{
   const t=g.team.map(x=>x.reduce((a,c)=>a+(c.rating||4-c.tier),0));
@@ -286,9 +294,12 @@ function play(){
  }
  A.innerHTML=h;window.scrollTo(0,0);
 }
-function pickCase(k){g.held=k;g.used=[k];g.n=0;g.hh='';g.sw=0;offer()}
-function offer(){if(g.n>=3)return lock();const pool=[...Array(8).keys()].filter(x=>!g.used.includes(x));g.off=pool[Math.floor(Math.random()*pool.length)];g.used.push(g.off);g.n++;g.step=1;play()}
-function decide(sw){if(sw){g.held=g.off;g.hh=S.rounds[g.r][g.off].hint;g.sw++}offer()}
+function hnt(c){return '<div class="hint">Hint: '+esc(c.hint).split(';').join('<br>')+'</div>'+(g.bk?'<div class="bk">🔒 Banker only: <b>'+esc(c.player)+'</b> · '+TIER[c.tier]+(c.rating?' · rating '+c.rating:'')+'</div>':'')}
+function tgl(){g.bk=!g.bk;play()}
+function pickCase(k){g.held=k;g.seen=[k];g.picks=1;g.sw=0;g.step=1;play()}
+function nextPick(){g.step=.5;play()}
+function choose(k){g.cur=k;g.seen.push(k);g.picks++;g.step=1.5;play()}
+function keepNew(y){if(y){g.held=g.cur;g.sw++}g.step=g.picks<4?.5:1.8;play()}
 function lock(){g.fin=g.held;g.step=2;play()}
 function next(){g.team[who(g.r)].push(S.rounds[g.r][g.fin]);if(g.r<9){g.r++;g.step=0}else g.step=3;play()}
 setup();
